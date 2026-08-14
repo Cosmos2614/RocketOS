@@ -1,0 +1,7 @@
+NAME="RocketOS"
+VERSION="0.1.0 (Ignition)"
+ID=rocketos
+ID_LIKE=debian
+PRETTY_NAME="RocketOS 0.1.0 (Ignition)"
+VERSION_ID="0.1.0"
+HOME_URL="https://rocketos.local/"

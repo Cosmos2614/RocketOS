@@ -1,0 +1,11 @@
+Package: rocketos-base
+Version: 0.1.0
+Section: base
+Priority: required
+Architecture: all
+Maintainer: RocketOS Team <build@rocketos.local>
+Description: RocketOS base identity, wsl.conf y fuente APT (deshabilitada)
+ Instala /etc/os-release, /etc/wsl.conf (systemd=true) y la fuente APT de
+ RocketOS deshabilitada (etc/apt/sources.list.d/rocketos.list.disabled), a
+ falta de que el repositorio quede firmado y publicado. Primer paquete propio
+ de RocketOS, construido con scripts/build-debs.sh.

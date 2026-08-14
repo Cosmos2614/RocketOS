@@ -1,0 +1,16 @@
+#!/bin/sh
+# RocketOS — rocketos-base postinst
+set -e
+
+case "$1" in
+  configure)
+    if [ -x /bin/systemctl ] || [ -x /usr/bin/systemctl ]; then
+      : # nada que reiniciar todavía; wsl.conf se lee al reiniciar la instancia WSL
+    fi
+    echo "RocketOS base instalado: /etc/os-release y /etc/wsl.conf actualizados."
+    echo "El repositorio APT de RocketOS está deshabilitado hasta su firma/publicación"
+    echo "(ver /etc/apt/sources.list.d/rocketos.list.disabled)."
+    ;;
+esac
+
+exit 0

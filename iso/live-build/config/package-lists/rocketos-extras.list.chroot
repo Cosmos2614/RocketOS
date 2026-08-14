@@ -1,0 +1,14 @@
+# RocketOS — iso/live-build/config/package-lists/rocketos-extras.list.chroot
+#
+# Paquetes OPCIONALES, separados de rocketos-desktop.list.chroot (decisión de
+# Rol A, pase 11): la variante "desktop" de la 0.1 los incluye; una futura
+# variante "minimal" los excluirá simplemente no copiando este fichero a
+# iso/live-build/config/package-lists/.
+#
+# Regla: ningún paquete de este fichero puede ser dependencia de instalación,
+# red o actualización del sistema. Solo "diversión"/extras de escritorio.
+
+# --- Diversión: sí, corre Doom ---
+chocolate-doom
+freedoom1-wad
+freedoom2-wad

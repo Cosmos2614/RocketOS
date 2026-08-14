@@ -1,0 +1,11 @@
+# RocketOS — kernel/sources.lock
+# Fija la fuente del kernel a un commit exacto (no una rama móvil), tal como
+# exige el contrato de Rol A. NO editar el SHA salvo que se apruebe un nuevo
+# pase de actualización de kernel.
+
+KERNEL_REPO=https://github.com/microsoft/WSL2-Linux-kernel.git
+KERNEL_BRANCH_AT_PIN_TIME=linux-msft-wsl-6.6.y
+KERNEL_COMMIT=a07f9ea8a99139913acbcc1c160b132cb2a49c81
+KERNEL_COMMIT_DATE=2026-03-05T15:29:26-08:00
+KERNEL_UPSTREAM_VERSION=6.6.123.2
+KERNEL_LOCALVERSION=-rocketos

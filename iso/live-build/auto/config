@@ -1,0 +1,25 @@
+#!/bin/sh
+# RocketOS — iso/auto/config
+# Script "auto" estándar de live-build: define cómo se genera la ISO
+# live + instalador de RocketOS 0.1 "Ignition".
+#
+# Se ejecuta con: lb config (desde dentro de iso/), normalmente invocado por
+# scripts/build-live-iso.sh, NO directamente por el usuario.
+#
+# Requiere ejecutarse en un host con salida completa a Internet a
+# deb.debian.org (no funciona en el sandbox cloud de Rol B — mismo bloqueo de
+# red que el rootfs; ver coordination/).
+
+set -e
+
+lb config noauto \
+  --distribution bookworm \
+  --archive-areas "main contrib non-free-firmware" \
+  --architecture amd64 \
+  --binary-images iso-hybrid \
+  --bootappend-live "boot=live components username=rocket hostname=rocketos" \
+  --debian-installer none \
+  --iso-application "RocketOS" \
+  --iso-publisher "RocketOS Team" \
+  --iso-volume "RocketOS 0.1 Ignition" \
+  "${@}"

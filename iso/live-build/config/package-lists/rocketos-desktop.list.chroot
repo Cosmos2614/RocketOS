@@ -1,0 +1,43 @@
+# RocketOS — iso/config/package-lists/rocketos-desktop.list.chroot
+# Entorno gráfico XFCE (decisión del usuario: ligero, buen rendimiento junto
+# a Docker/otros servicios), acceso a red listo de fábrica, navegador,
+# instalador gráfico Calamares para poder instalar en disco además de vivir
+# como live.
+
+# --- Escritorio XFCE ---
+task-xfce-desktop
+lightdm
+lightdm-gtk-greeter
+xfce4-terminal
+
+# --- Red / Internet desde el primer arranque ---
+network-manager
+network-manager-gnome
+firmware-linux-free
+firmware-misc-nonfree
+firmware-realtek
+firmware-iwlwifi
+
+# --- Navegador ---
+firefox-esr
+
+# --- Instalador gráfico (live + install-to-disk) ---
+calamares
+calamares-settings-debian
+
+# --- Utilidades esenciales ---
+sudo
+ca-certificates
+gnupg
+curl
+wget
+htop
+nano
+vim-tiny
+file-roller
+gvfs
+gvfs-backends
+
+# --- Identidad RocketOS (nuestro propio paquete) ---
+rocketos-base
+rocketos-release

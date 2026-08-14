@@ -1,0 +1,11 @@
+# RocketOS — iso/config/package-lists/rocketos-kernel.list.chroot
+#
+# El kernel de RocketOS se instala desde el .deb propio (copiado a
+# config/packages.chroot/ por scripts/build-live-iso.sh), NO desde el kernel
+# genérico de Debian. Por eso NO listamos aquí "linux-image-amd64".
+#
+# IMPORTANTE: el nombre exacto del paquete linux-image-* depende de la
+# versión compilada (ver out/packages/ tras `./build.sh kernel`). El script
+# build-live-iso.sh detecta el nombre automáticamente y lo añade a esta
+# lista antes de invocar `lb build` — no hace falta editar este fichero a
+# mano salvo que quieras fijar una versión concreta.
