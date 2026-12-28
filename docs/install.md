@@ -44,6 +44,9 @@ Requisitos: Windows con WSL2 habilitado.
    una máquina virtual.
 4. Arranca desde el USB/ISO: entra a un escritorio XFCE en vivo, con red,
    Firefox y el instalador gráfico Calamares en el menú de aplicaciones.
+   La cuenta de la sesión live es `rocket`; si el instalador solicita una
+   contraseña de autenticación, introduce `live`. Durante la instalación se
+   crea una cuenta nueva con la contraseña que tú elijas.
 5. Para instalar en disco de forma permanente, abre Calamares y sigue el
    asistente (particionado, usuario, zona horaria). El instalador que trae esta
    versión (0.1) es el genérico de Debian; el branding propio de RocketOS llega

@@ -19,11 +19,18 @@
   No se dispone de la clave privada del certificado de Mr.Mars para generar
   una firma positiva con su identidad real.
 
-## Arranque UEFI de la ISO final
+## Arranque BIOS y UEFI de la ISO final
 
 QEMU amd64 con TCG, OVMF, 2 CPU virtuales, 2560 MiB de RAM y sin interfaz
 de red. Arranque desde el CD, usando el firmware y GRUB de la ISO, hasta el
 escritorio XFCE con el fondo de Mr.Mars. Secure Boot desactivado.
+
+También se comprobó el arranque BIOS desde el CD de la misma ISO hasta XFCE,
+con 2 CPU virtuales, 2560 MiB de RAM y sin red. El acceso normal `install-debian`
+abre Calamares tras autenticarse con la contraseña live `live`.
+Con un disco virtual vacío conectado, el asistente avanza de bienvenida a
+ubicación y muestra el mapa de zonas horarias correctamente, sin instalar
+dependencias adicionales en esta sesión de la ISO final.
 
 ## Prueba de integración de Calamares en BIOS
 
@@ -37,8 +44,16 @@ se añadieron después al perfil de paquetes de la ISO final. El arranque UEFI
 descrito arriba sí usa la ISO final sin modificar. No se ha repetido toda la
 instalación de Calamares desde esa ISO final.
 
-Estado de la instalación BIOS: pendiente de completar la regeneración del
-initramfs y comprobar el arranque desde el disco instalado.
+Calamares completó sus 38 trabajos y registró `completion: succeeded`.
+`grub-install` y `grub-mkconfig` terminaron con código 0, y `dpkg --audit`
+no encontró paquetes pendientes (código 0). La cuenta elegida pertenece a sudo;
+la cuenta live `rocket` está ausente del destino. La configuración de GRUB
+instalada carece de parámetros `boot=live` y de la consola de depuración de la
+máquina de prueba.
+
+El disco instalado arrancó mediante su propio GRUB hasta XFCE con la cuenta
+elegida durante la instalación y el fondo de Mr.Mars. Esta segunda máquina
+virtual usa únicamente el disco qcow2: no tiene CD, kernel externo ni red.
 
 ## Alcance
 
