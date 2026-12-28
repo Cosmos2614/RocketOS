@@ -19,15 +19,17 @@
 
 set -Eeuo pipefail
 readonly ROOT="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+source "$ROOT/config/release.env"
 readonly OUT="$ROOT/out/debs"
-readonly VERSION="${ROCKETOS_VERSION:-0.1.0}"
+readonly VERSION="${ROCKETOS_VERSION}"
 readonly SUITE="${DEBIAN_SUITE:-bookworm}"
 readonly APT_REPO="${ROCKETOS_APT_REPO:-RocketOS-APT}"
-readonly KEYRING_PATH="${ROCKETOS_KEYRING_PATH:-$ROOT/out/repo/rocketos-archive-keyring.gpg}"
+readonly KEYRING_PATH="${ROCKETOS_KEYRING_PATH:-$ROOT/packaging/rocketos-release/usr/share/keyrings/rocketos-archive-keyring.gpg}"
+readonly REPO_URL="${ROCKETOS_APT_URL:-https://raw.githubusercontent.com/Cosmos2614/RocketOS-APT/main}"
 readonly STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
-: "${ROCKETOS_GITHUB_ACCOUNT:?Defina ROCKETOS_GITHUB_ACCOUNT (cuenta/organización de GitHub).}"
+: "${ROCKETOS_GITHUB_ACCOUNT:=Cosmos2614}"
 if [[ "$ROCKETOS_GITHUB_ACCOUNT" == "CHANGE_ME" || -z "$ROCKETOS_GITHUB_ACCOUNT" ]]; then
   echo "ROCKETOS_GITHUB_ACCOUNT no puede ser CHANGE_ME ni estar vacío." >&2
   exit 2
@@ -35,17 +37,17 @@ fi
 
 [[ -f "$KEYRING_PATH" ]] || { echo "No existe $KEYRING_PATH — ejecute sign-repo.sh primero." >&2; exit 1; }
 
+chmod 0755 "$STAGE"
 install -Dm644 "$ROOT/packaging/rocketos-release/DEBIAN/control" "$STAGE/DEBIAN/control"
 sed -i "s/^Version: .*/Version: ${VERSION}/" "$STAGE/DEBIAN/control"
 
 install -Dm644 "$KEYRING_PATH" "$STAGE/usr/share/keyrings/rocketos-archive-keyring.gpg"
 
 install -d "$STAGE/etc/apt/sources.list.d"
-# El repo APT vive en su PROPIO repositorio de GitHub Pages (Cosmos2614/RocketOS-APT
-# o el que se indique en ROCKETOS_APT_REPO), no en una subcarpeta del repo de código
-# — por eso la URL es la raíz de ese repo, sin sufijo "/apt".
-printf 'deb [signed-by=/usr/share/keyrings/rocketos-archive-keyring.gpg] https://%s.github.io/%s %s main\n' \
-  "$ROCKETOS_GITHUB_ACCOUNT" "$APT_REPO" "$SUITE" > "$STAGE/etc/apt/sources.list.d/rocketos.list"
+# El origen firmado usa el alojamiento HTTPS configurado por ROCKETOS_APT_URL.
+printf 'deb [signed-by=/usr/share/keyrings/rocketos-archive-keyring.gpg] %s %s main\n' \
+  "$REPO_URL" "$SUITE" > "$STAGE/etc/apt/sources.list.d/rocketos.list"
+
 
 mkdir -p "$OUT"
 dpkg-deb --root-owner-group --build "$STAGE" "$OUT/rocketos-release_${VERSION}_all.deb"

@@ -1,5 +1,2 @@
-# Repositorio APT oficial de RocketOS — DESHABILITADO por defecto.
-# Se habilita (renombrando a rocketos.list) solo cuando exista un InRelease
-# firmado y la clave pública instalada en /usr/share/keyrings/, tal como
-# exige el contrato de arquitectura de Rol A.
-deb [signed-by=/usr/share/keyrings/rocketos-archive-keyring.gpg] https://repo.rocketos.local/rocketos bookworm main
+# Instale rocketos-release para habilitar la fuente con su clave OpenPGP.
+deb [signed-by=/usr/share/keyrings/rocketos-archive-keyring.gpg] https://raw.githubusercontent.com/Cosmos2614/RocketOS-APT/main bookworm main

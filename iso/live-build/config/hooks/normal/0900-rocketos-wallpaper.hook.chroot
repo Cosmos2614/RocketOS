@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+wallpaper=/usr/share/backgrounds/rocketos/rocketos-wallpaper.png
+xfce_default=/usr/share/backgrounds/xfce/xfce-shapes.svg
+debian_default=/usr/share/images/desktop-base/desktop-background
+
+install -Dm644 /live-build/config/rocketos-wallpaper.png "$wallpaper"
+
+# Debian's XFCE profile follows the desktop-base alternative.
+install -d "$(dirname "$debian_default")"
+update-alternatives --install "$debian_default" desktop-background "$wallpaper" 100
+
+# XFCE also uses this fallback when there is no profile entry for a monitor.
+dpkg-divert --local --rename --add --divert "${xfce_default}.distrib" "$xfce_default"
+ln -sfn "$wallpaper" "$xfce_default"

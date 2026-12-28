@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+install -m0755 /live-build/config/rocketos-bootloader-config /usr/sbin/bootloader-config
+# The image contains the installer dependencies, so no local APT media is needed.
+sed -i '/^  - sources-media$/d; /^  - sources-media-unmount$/d' /etc/calamares/settings.conf
+install -d /etc/default /etc/network
+cat > /etc/default/grub <<'GRUB'
+GRUB_DEFAULT=0
+GRUB_TIMEOUT=5
+GRUB_DISTRIBUTOR=RocketOS
+GRUB_CMDLINE_LINUX_DEFAULT="quiet"
+GRUB_CMDLINE_LINUX=""
+GRUB
+# Only remove installed live packages; absent package names can make APT fail offline.
+{
+    printf 'backend: apt\nupdate_db: false\noperations:\n  - remove:\n'
+    for package in live-boot live-config live-config-systemd live-tools calamares-settings-debian user-setup; do
+        if [ "$(dpkg-query -W -f='${db:Status-Status}' "$package" 2>/dev/null || true)" = installed ]; then
+            printf "      - '%s'\n" "$package"
+        fi
+    done
+} > /etc/calamares/modules/packages.conf

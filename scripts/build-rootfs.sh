@@ -2,6 +2,7 @@
 # Produce the rootfs tarball that `wsl --import` consumes.
 set -Eeuo pipefail
 readonly ROOT="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+source "$ROOT/config/release.env"
 readonly OUT="$ROOT/out/rootfs"
 readonly WORK="$ROOT/work/rootfs"
 readonly SUITE="${DEBIAN_SUITE:-bookworm}"
@@ -12,7 +13,7 @@ command -v mmdebstrap >/dev/null || { echo 'Falta mmdebstrap; ejecute scripts/bo
 rm -rf "$WORK"
 install -d "$WORK" "$OUT"
 mmdebstrap --architectures=amd64 --variant=apt --include="$PACKAGES" "$SUITE" "$WORK" "$MIRROR"
-install -Dm644 "$ROOT/out/debs"/rocketos-base_*.deb "$WORK/tmp/rocketos-base.deb"
+install -Dm644 "$ROOT/out/debs/rocketos-base_${ROCKETOS_VERSION}_all.deb" "$WORK/tmp/rocketos-base.deb"
 chroot "$WORK" dpkg --install /tmp/rocketos-base.deb
 rm -f "$WORK/tmp/rocketos-base.deb"
 chroot "$WORK" /usr/sbin/useradd --create-home --shell /bin/bash --groups sudo,docker rocket

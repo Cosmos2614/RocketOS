@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+case "$1" in
+    remove|purge|abort-install)
+        dpkg-divert --package rocketos-base --remove --rename \
+            --divert /etc/os-release.distrib /etc/os-release
+        ;;
+esac

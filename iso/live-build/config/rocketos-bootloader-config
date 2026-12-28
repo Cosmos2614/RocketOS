@@ -1,0 +1,19 @@
+#!/bin/bash
+set -euo pipefail
+target="${ROCKETOS_TARGET_ROOT:-}"
+if [[ -z "$target" ]]; then
+    target=$(findmnt -rn -t proc -o TARGET | sed -n 's|^\(.*calamares[^ ]*\)/proc$|\1|p')
+fi
+[[ -n "$target" && -d "$target/etc" && "$target" != *$'\n'* ]] || {
+    echo 'No se encontró el destino de instalación de Calamares.' >&2
+    exit 1
+}
+for command in grub-install grub-mkconfig update-grub; do
+    chroot "$target" /bin/sh -c 'command -v "$1" >/dev/null' sh "$command"
+done
+if findmnt -rn -o SOURCE --target "$target" | grep -q '^/dev/mapper/'; then
+    install -d "$target/etc/initramfs-tools/conf.d"
+    printf 'UMASK=0077\n' > "$target/etc/initramfs-tools/conf.d/initramfs-permissions"
+fi
+# All BIOS/UEFI bootloader files are already installed in the live filesystem.
+# Calamares installs GRUB in its subsequent bootloader step.

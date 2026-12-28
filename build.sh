@@ -27,33 +27,34 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$ROOT_DIR/config/release.env"
 CMD="${1:-all}"
 
 case "$CMD" in
   kernel)
-    "${ROOT_DIR}/scripts/build-kernel-debs.sh"
+    bash "${ROOT_DIR}/scripts/build-kernel-debs.sh"
     ;;
   debs)
-    "${ROOT_DIR}/scripts/build-debs.sh"
+    bash "${ROOT_DIR}/scripts/build-debs.sh"
     ;;
   rootfs)
-    "${ROOT_DIR}/scripts/build-rootfs.sh"
+    bash "${ROOT_DIR}/scripts/build-rootfs.sh"
     ;;
   repo)
-    "${ROOT_DIR}/scripts/build-repo.sh"
+    bash "${ROOT_DIR}/scripts/build-repo.sh"
     ;;
   sign-repo)
-    "${ROOT_DIR}/scripts/sign-repo.sh"
+    bash "${ROOT_DIR}/scripts/sign-repo.sh"
     ;;
   iso)
-    "${ROOT_DIR}/scripts/build-iso.sh"
+    bash "${ROOT_DIR}/scripts/build-iso.sh"
     ;;
   all)
-    "${ROOT_DIR}/scripts/build-kernel-debs.sh"
-    "${ROOT_DIR}/scripts/build-debs.sh"
-    "${ROOT_DIR}/scripts/build-rootfs.sh"
-    "${ROOT_DIR}/scripts/build-repo.sh"
-    "${ROOT_DIR}/scripts/build-iso.sh"
+    bash "${ROOT_DIR}/scripts/build-kernel-debs.sh"
+    bash "${ROOT_DIR}/scripts/build-debs.sh"
+    bash "${ROOT_DIR}/scripts/build-rootfs.sh"
+    bash "${ROOT_DIR}/scripts/build-repo.sh"
+    bash "${ROOT_DIR}/scripts/build-iso.sh"
     ;;
   *)
     echo "Uso: $0 {kernel|debs|rootfs|repo|sign-repo|iso|all}" >&2

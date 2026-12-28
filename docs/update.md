@@ -1,46 +1,43 @@
 # Actualizar RocketOS
 
-RocketOS distribuye sus paquetes propios (`rocketos-base`, el kernel, y futuras
-actualizaciones) por un repositorio APT propio, no por un actualizador privilegiado
-aparte. Nunca se actualiza nada de forma automática — el usuario decide cuándo.
+La actualización 0.1.1 habilita el repositorio firmado desde
+https://raw.githubusercontent.com/Cosmos2614/RocketOS-APT/main.
+La infraestructura de GitHub sirve los archivos y APT comprueba las firmas
+OpenPGP del archivo de RocketOS.
 
-## Habilitar el repositorio (una sola vez)
+## Activar actualizaciones en RocketOS 0.1.0
 
-Instala el paquete `rocketos-release` (viene ya en la ISO/rootfs; si necesitas
-instalarlo a mano, descárgalo de la última Release de GitHub):
+Descarga el paquete [rocketos-release 0.1.1](https://github.com/Cosmos2614/RocketOS-APT/raw/refs/heads/main/pool/main/r/rocketos-release/rocketos-release_0.1.1_all.deb)
+desde el repositorio oficial. Desde la carpeta de descarga ejecuta
 
-```bash
-sudo dpkg -i rocketos-release_*.deb
+```sh
+sudo apt install ./rocketos-release_0.1.1_all.deb
 sudo apt update
+apt list --upgradable
+sudo apt upgrade
 ```
 
-Esto instala:
-- La clave pública del repo en `/usr/share/keyrings/rocketos-archive-keyring.gpg`.
-- La fuente APT en `/etc/apt/sources.list.d/rocketos.list`, apuntando a
-  `https://<cuenta-de-github>.github.io/RocketOS-APT` — un repositorio de GitHub
-  DEDICADO solo a servir el repo APT (vía GitHub Pages), separado del repo de
-  código de RocketOS.
+El paquete instala el llavero público y la fuente APT. La huella de la clave es
+`D940 6B3D D0CD 7D28 579F 0F62 D161 1768 F9CC 0885`.
+Esta clave vence el 27 de diciembre de 2028 y requiere renovación antes de esa fecha.
+Las imágenes 0.1.1 ya incluyen el paquete de configuración.
 
-Nota: si tu imagen se construyó *sin* conocer aún la cuenta de GitHub definitiva
-(por ejemplo, una build local antes de publicar), `rocketos-base` deja la fuente
-en `/etc/apt/sources.list.d/rocketos.list.disabled` — renómbrala (quitando
-`.disabled`) una vez sepas la URL real, o reinstala `rocketos-release` construido
-con `ROCKETOS_GITHUB_ACCOUNT` correcto.
+Si APT rechaza una firma, detén la actualización y revisa la clave y la dirección
+del repositorio. Mantén activadas sus comprobaciones de autenticidad.
 
-## Actualizar
+## Publicar una actualización
 
-```bash
-sudo apt update && sudo apt full-upgrade
+Construye los paquetes con una versión superior mediante `config/release.env`
+o `ROCKETOS_VERSION`. Copia los paquetes al árbol `pool/` de RocketOS-APT,
+regenera `Packages`, `Packages.gz` y `Release`, y firma el índice con la clave
+de archivo. La clave privada se conserva fuera de ambos repositorios.
+
+```sh
+REPO_DIR=/ruta/RocketOS-APT \
+ROCKETOS_GPG_KEY_FPR=D9406B3DD0CD7D28579F0F62D1611768F9CC0885 \
+GNUPGHOME=/ruta/privada/del/llavero \
+bash scripts/sign-repo.sh
 ```
 
-Igual que en cualquier Debian/Ubuntu. No hay comando propio de RocketOS: es APT
-estándar, para que el sistema se comporte de forma predecible y no dependa de
-herramientas propietarias.
-
-## Verificar la firma del repo
-
-El repositorio se firma con la clave GPG de RocketOS (nunca almacenada en el
-propio repo — ver `scripts/sign-repo.sh`). `apt` verifica la firma
-automáticamente al hacer `apt update`; si ves un aviso de firma no confiable,
-no continúes y revisa que `rocketos-archive-keyring.gpg` sea el correcto antes de
-instalar nada.
+Publica juntos los paquetes y sus índices firmados. El certificado X.509
+MR-MARS.cer se usa por separado con rocketos-verify para archivos CMS.

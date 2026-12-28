@@ -4,6 +4,19 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/) y
 [SemVer](https://semver.org/lang/es/). Cada tag `vX.Y.Z` publica siempre la
 imagen completa (ISO + rootfs + kernel + paquetes), según decisión de Rol A.
 
+## [0.1.1] — Correcciones de instalación y actualizaciones
+
+- Construcción de ISO integrada mediante mmdebstrap, Docker y GRUB para BIOS y UEFI.
+- Inicialización del vídeo de GRUB para el arranque UEFI.
+- Dependencias de arranque incluidas para la instalación de Calamares sin conexión.
+- Incluidos tzdata y locales para evitar el cierre del instalador en la pantalla de ubicación.
+- Eliminada la dependencia del repositorio APT del medio live en el instalador.
+- Scripts ejecutables y selección explícita de la versión del paquete para WSL2.
+- Fuente APT firmada servida desde GitHub y paquete rocketos-release con llavero público.
+- Crédito a Mr.Mars, certificado de firma de archivos, icono y fondo predeterminado.
+- Accesos a las descargas opcionales de aplicaciones y Laboratorio de Lenguajes.
+- Catálogo de aplicaciones corregido para recuperar la columna del nombre del paquete.
+
 ## [0.1.0] — Sin publicar (Ignition)
 
 ### Añadido

@@ -1,0 +1,5 @@
+FROM debian:bookworm-slim
+RUN apt-get update --error-on=any && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --no-remove \
+    apt-utils ca-certificates mmdebstrap xorriso squashfs-tools grub-pc-bin \
+    grub-efi-amd64-bin mtools dpkg-dev gnupg python3 desktop-file-utils
+WORKDIR /build

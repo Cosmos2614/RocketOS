@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -ne 2 ]; then
+    printf 'Uso: rocketos-verify ARCHIVO FIRMA.der\n' >&2
+    exit 2
+fi
+
+certificate=/usr/share/rocketos/certificates/MR-MARS.pem
+# OpenSSL's default CMS purpose is S/MIME. For code signing, trust only this
+# packaged certificate and ignore any certificates embedded in the signature.
+exec openssl cms -verify -binary -inform DER -in "$2" -content "$1" \
+    -purpose any -check_ss_sig -verify_retcode -nointern -certfile "$certificate" \
+    -CAfile "$certificate" -no-CApath -no-CAstore -out /dev/null

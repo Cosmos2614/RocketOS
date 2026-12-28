@@ -10,5 +10,5 @@
 
 # --- Diversión: sí, corre Doom ---
 chocolate-doom
-freedoom1-wad
-freedoom2-wad
+# Bookworm distribuye ambas campañas en este paquete.
+freedoom

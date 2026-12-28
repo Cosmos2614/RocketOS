@@ -1,4 +1,6 @@
-# Instalar RocketOS 0.1 "Ignition"
+# Instalar RocketOS 0.1.1 "Ignition"
+
+RocketOS fue creado por **Mr.Mars**.
 
 Hay dos formas de usar RocketOS: como distro de WSL2, o arrancando/instalando la
 ISO live con entorno gráfico.
@@ -33,10 +35,10 @@ Requisitos: Windows con WSL2 habilitado.
 
 ## Opción B — ISO live / instalación en disco
 
-1. Construye (o descarga) `out/iso/RocketOS-0.1-Ignition-amd64.iso`.
+1. Construye (o descarga) `out/iso/RocketOS-0.1.1-Ignition-amd64.iso`.
 2. Verifica la integridad:
    ```bash
-   sha256sum -c RocketOS-0.1-Ignition-amd64.iso.sha256
+   sha256sum -c RocketOS-0.1.1-Ignition-amd64.iso.sha256
    ```
 3. Grábala en un USB (p. ej. con `dd`, Rufus o Ventoy) o móntala directamente en
    una máquina virtual.
@@ -47,10 +49,26 @@ Requisitos: Windows con WSL2 habilitado.
    versión (0.1) es el genérico de Debian; el branding propio de RocketOS llega
    en la 0.2.
 
+## Descarga opcional de Laboratorio de Lenguajes
+
+En XFCE, abre **Descargar Laboratorio de Lenguajes** desde el menú de
+aplicaciones. También puedes abrir la [versión 1.5.1 de Laboratorio de Lenguajes](https://github.com/Cosmos2614/Laboratorio-de-lenguajes/releases/tag/v1.5.1)
+y elegir `laboratorio-de-lenguajes_1.5.1_amd64.deb` para RocketOS de 64 bits.
+La aplicación se descarga por separado.
+
 ## Actualizar el sistema
 
-Una vez el repositorio APT de RocketOS esté publicado (ver `docs/update.md`),
-basta con:
+Para descargar aplicaciones opcionales abre
+[Aplicaciones de RocketOS](https://github.com/Cosmos2614/RocketOS-APT#descargar-aplicaciones).
+Descarga el catálogo e instala su archivo con
+`sudo apt install ./rocketos-apps_0.1.1-1_all.deb` desde la carpeta de descarga.
+El catálogo aparece como **Aplicaciones de RocketOS** en XFCE. Ofrece VLC,
+Python 3, LibreOffice, GIMP, Inkscape, Audacity, Geany, Git y Synaptic.
+Las futuras compilaciones de la ISO incluyen el acceso **Descargar aplicaciones
+de RocketOS** a esta página.
+
+La ISO 0.1.1 incluye el repositorio APT firmado de RocketOS (ver
+`docs/update.md`). Para actualizar ejecuta:
 
 ```bash
 sudo apt update && sudo apt full-upgrade
@@ -58,3 +76,31 @@ sudo apt update && sudo apt full-upgrade
 
 RocketOS nunca actualiza nada por sí solo ni ejecuta `apt upgrade`
 automáticamente — la decisión de actualizar es siempre del usuario.
+
+## Verificar archivos firmados por Mr.Mars
+
+`rocketos-base` instala el certificado público de firma de código de Mr.Mars.
+Para verificar un archivo con su firma separada en formato CMS DER, ejecuta
+`rocketos-verify archivo archivo.sig.der`. Solo usa el archivo si el comando
+termina con código 0. La huella SHA-256 del certificado es
+`58:3B:09:0C:F1:7A:DD:45:37:2D:8A:FB:D0:B6:7E:B3:E9:1E:0E:D0:44:44:D8:FE:E7:F4:BA:0A:01:1C:FA:C0`.
+
+El verificador usa el certificado exclusivamente para estas firmas. APT usa
+por separado la clave OpenPGP del repositorio.
+
+## Construir la ISO 0.1.1
+
+Cada tarea puede usar el checkout existente. Desde la raíz del proyecto ejecuta
+`./build.sh iso`. Como usuario normal, el comando construye la imagen Docker
+definida en `packaging/Dockerfile.iso-builder` y genera la ISO sin montajes
+privilegiados. Como root en Debian, instala previamente las dependencias con
+`bash scripts/bootstrap.sh`.
+
+La construcción usa mmdebstrap, el kernel estándar de Debian y GRUB para BIOS
+y UEFI. El resultado y su SHA-256 quedan en `out/iso/`. La compilación requiere
+Internet, cuatro trabajos por defecto y espacio para el sistema descomprimido.
+`JOBS` permite ajustar el paralelismo. Los juegos opcionales se incluyen con
+`ROCKETOS_INCLUDE_EXTRAS=1 ./build.sh iso`.
+
+El instalador incluye localmente sus dependencias de arranque. La compatibilidad
+con Secure Boot necesita validación adicional.

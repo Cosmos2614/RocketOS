@@ -5,10 +5,24 @@
 # como live.
 
 # --- Escritorio XFCE ---
-task-xfce-desktop
+# Selecciona XFCE sin arrastrar la selección de aplicaciones de task-desktop.
+xfce4
+xorg
+desktop-base
+dbus-user-session
+# live-config usa user-setup para crear la cuenta de la sesión live.
+user-setup
+tzdata
+locales
 lightdm
 lightdm-gtk-greeter
+light-locker
 xfce4-terminal
+xfce4-power-manager
+mousepad
+orca
+xdg-utils
+alsa-utils
 
 # --- Red / Internet desde el primer arranque ---
 network-manager
@@ -40,4 +54,15 @@ gvfs-backends
 
 # --- Identidad RocketOS (nuestro propio paquete) ---
 rocketos-base
-rocketos-release
+# El paquete rocketos-release se incluye si el constructor aporta el .deb con el llavero.
+
+# Dependencias del instalador disponibles sin conexión.
+squashfs-tools
+rsync
+dosfstools
+grub2-common
+grub-pc-bin
+grub-efi-amd64-bin
+efibootmgr
+cryptsetup-initramfs
+keyutils

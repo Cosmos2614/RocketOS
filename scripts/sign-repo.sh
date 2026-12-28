@@ -2,6 +2,7 @@
 # Firma el repositorio APT ya indexado. La clave privada nunca se almacena aquí.
 set -Eeuo pipefail
 readonly ROOT="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+source "$ROOT/config/release.env"
 readonly REPO="${REPO_DIR:-$ROOT/out/repo}"
 readonly SUITE="${DEBIAN_SUITE:-bookworm}"
 : "${ROCKETOS_GPG_KEY_FPR:?Indique la huella de la clave GPG de firma.}"

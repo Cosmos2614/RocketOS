@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Descargar aplicaciones de RocketOS
+Comment=Catálogo de aplicaciones opcionales de Mr.Mars
+Exec=xdg-open https://github.com/Cosmos2614/RocketOS-APT#descargar-aplicaciones
+Icon=system-software-install
+Terminal=false
+Categories=System;

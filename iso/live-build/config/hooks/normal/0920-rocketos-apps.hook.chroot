@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+install -Dm644 /live-build/config/rocketos-apps-descarga.desktop \
+    /usr/share/applications/rocketos-apps-descarga.desktop

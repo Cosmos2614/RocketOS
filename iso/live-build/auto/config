@@ -20,6 +20,6 @@ lb config noauto \
   --bootappend-live "boot=live components username=rocket hostname=rocketos" \
   --debian-installer none \
   --iso-application "RocketOS" \
-  --iso-publisher "RocketOS Team" \
+  --iso-publisher "Mr.Mars" \
   --iso-volume "RocketOS 0.1 Ignition" \
   "${@}"

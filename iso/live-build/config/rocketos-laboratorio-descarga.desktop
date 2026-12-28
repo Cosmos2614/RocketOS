@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Descargar Laboratorio de Lenguajes
+Comment=Abre la página de descarga de la versión 1.5.1
+Exec=xdg-open https://github.com/Cosmos2614/Laboratorio-de-lenguajes/releases/tag/v1.5.1
+Icon=rocketos
+Terminal=false
+Categories=Education;

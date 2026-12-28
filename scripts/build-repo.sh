@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 readonly ROOT="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+source "$ROOT/config/release.env"
 readonly REPO="$ROOT/out/repo"
 readonly SUITE="${DEBIAN_SUITE:-bookworm}"
 command -v apt-ftparchive >/dev/null || { echo 'Falta apt-ftparchive; ejecute scripts/bootstrap.sh' >&2; exit 1; }

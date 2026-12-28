@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+case "$1" in
+    install|upgrade)
+        dpkg-divert --package rocketos-base --add --rename \
+            --divert /etc/os-release.distrib /etc/os-release
+        ;;
+esac
