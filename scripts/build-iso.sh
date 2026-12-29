@@ -61,7 +61,10 @@ for path in /usr/sbin/grub-install /usr/bin/efibootmgr /usr/lib/grub/i386-pc /us
     test -e "$LIVE$path"
 done
 test -s "$LIVE/usr/share/zoneinfo/zone.tab"
-for command in unsquashfs rsync locale-gen mkfs.vfat; do
+for path in if-up.d if-down.d if-pre-up.d if-post-down.d; do
+    test -d "$LIVE/etc/network/$path"
+done
+for command in unsquashfs rsync locale-gen mkfs.vfat setupcon zstd check-support-status; do
     chroot "$LIVE" /bin/sh -c 'command -v "$1" >/dev/null' sh "$command"
 done
 chroot "$LIVE" rsync --version > "$WORK/rsync-version.txt"

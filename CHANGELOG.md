@@ -4,6 +4,18 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.0.0/) y
 [SemVer](https://semver.org/lang/es/). Cada tag `vX.Y.Z` publica siempre la
 imagen completa (ISO + rootfs + kernel + paquetes), según decisión de Rol A.
 
+## [0.1.2] — Mantenimiento de Bookworm
+
+- Identidad del sistema generada desde la misma versión que los paquetes.
+- Rootfs WSL con fuentes Debian Security y updates y rocketos-release instalado.
+- Construcción de rootfs en Docker y manifiesto de paquetes junto al archivo WSL.
+- Calamares se conserva en live y se retira del sistema instalado, permitiendo
+  eliminar QtWebKit cuando queda huérfano.
+- Incluido debian-security-support para consultar las limitaciones de soporte.
+- Incluidos console-setup y zstd para configurar la consola y generar initramfs.
+- Directorios de compatibilidad de NetworkManager presentes para sus eventos de red.
+- Sin cambio de base: Debian 12 Bookworm y sus actualizaciones de seguridad.
+
 ## [0.1.1] — Correcciones de instalación y actualizaciones
 
 - Construcción de ISO integrada mediante mmdebstrap, Docker y GRUB para BIOS y UEFI.

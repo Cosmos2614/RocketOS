@@ -8,8 +8,8 @@ case "$1" in
       : # nada que reiniciar todavía; wsl.conf se lee al reiniciar la instancia WSL
     fi
     echo "RocketOS base instalado: /etc/os-release y /etc/wsl.conf actualizados."
-    echo "El repositorio APT de RocketOS está deshabilitado hasta su firma/publicación"
-    echo "(ver /etc/apt/sources.list.d/rocketos.list.disabled)."
+    echo "rocketos-release configura el repositorio firmado de RocketOS."
+    echo "Comprueba las limitaciones de soporte con check-support-status."
     ;;
 esac
 

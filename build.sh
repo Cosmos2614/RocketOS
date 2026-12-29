@@ -6,10 +6,8 @@
 #
 # Variables de entorno relevantes:
 #   DEBIAN_MIRROR         Mirror Debian para el rootfs (por defecto
-#                         http://deb.debian.org/debian). Bloqueado por la
-#                         lista blanca de red en el sandbox cloud de Rol B —
-#                         ejecutar rootfs/iso en un entorno con Internet
-#                         completo (WSL2 real del usuario).
+#                         http://deb.debian.org/debian).
+#   ROCKETOS_VERSION      Versión de los paquetes y de la identidad del sistema.
 #   KERNEL_COMMIT         SHA de 40 caracteres a compilar (o usar
 #                         kernel/sources.lock, que ya lo fija).
 #   ROCKETOS_GPG_KEY_FPR  Huella de la clave GPG para sign-repo.
@@ -18,7 +16,7 @@
 #   ./scripts/bootstrap.sh                       # una vez, instala dependencias
 #   ./build.sh kernel                            # compila kernel + .deb (out/kernel/)
 #   ./build.sh debs                              # construye rocketos-base (out/debs/)
-#   sudo DEBIAN_MIRROR=... ./build.sh rootfs      # rootfs Debian bookworm (out/rootfs/)
+#   DEBIAN_MIRROR=... ./build.sh rootfs           # rootfs Debian bookworm (out/rootfs/)
 #   ./build.sh repo                               # indexa out/repo/ (sin firmar)
 #   ROCKETOS_GPG_KEY_FPR=... ./build.sh sign-repo  # firma out/repo/ (clave de Rol A)
 #   ./build.sh iso                                # ISO live+Calamares (out/iso/)

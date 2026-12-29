@@ -1,4 +1,4 @@
-# Instalar RocketOS 0.1.1 "Ignition"
+# Instalar RocketOS 0.1.2 "Ignition"
 
 RocketOS fue creado por **Mr.Mars**.
 
@@ -35,10 +35,10 @@ Requisitos: Windows con WSL2 habilitado.
 
 ## Opción B — ISO live / instalación en disco
 
-1. Construye (o descarga) `out/iso/RocketOS-0.1.1-Ignition-amd64.iso`.
+1. Construye (o descarga) `out/iso/RocketOS-0.1.2-Ignition-amd64.iso`.
 2. Verifica la integridad:
    ```bash
-   sha256sum -c RocketOS-0.1.1-Ignition-amd64.iso.sha256
+   sha256sum -c RocketOS-0.1.2-Ignition-amd64.iso.sha256
    ```
 3. Grábala en un USB (p. ej. con `dd`, Rufus o Ventoy) o móntala directamente en
    una máquina virtual.
@@ -70,7 +70,7 @@ Python 3, LibreOffice, GIMP, Inkscape, Audacity, Geany, Git y Synaptic.
 Las futuras compilaciones de la ISO incluyen el acceso **Descargar aplicaciones
 de RocketOS** a esta página.
 
-La ISO 0.1.1 incluye el repositorio APT firmado de RocketOS (ver
+La ISO 0.1.2 incluye el repositorio APT firmado de RocketOS (ver
 `docs/update.md`). Para actualizar ejecuta:
 
 ```bash
@@ -91,7 +91,7 @@ termina con código 0. La huella SHA-256 del certificado es
 El verificador usa el certificado exclusivamente para estas firmas. APT usa
 por separado la clave OpenPGP del repositorio.
 
-## Construir la ISO 0.1.1
+## Construir la ISO 0.1.2
 
 Cada tarea puede usar el checkout existente. Desde la raíz del proyecto ejecuta
 `./build.sh iso`. Como usuario normal, el comando construye la imagen Docker
@@ -107,3 +107,13 @@ Internet, cuatro trabajos por defecto y espacio para el sistema descomprimido.
 
 El instalador incluye localmente sus dependencias de arranque. La compatibilidad
 con Secure Boot necesita validación adicional.
+
+## Construir el rootfs WSL 0.1.2
+
+Ejecuta `./build.sh rootfs`. Como usuario normal utiliza el mismo constructor
+Docker que la ISO. Produce `out/rootfs/RocketOS-rootfs.tar.gz`, su SHA-256
+y el manifiesto de paquetes. Incluye las fuentes Bookworm, Bookworm updates y
+Debian Security, además del llavero y la fuente firmada de RocketOS.
+
+El kernel WSL se construye por separado. Estas imágenes requieren validar
+la importación y el arranque en Windows con WSL2.

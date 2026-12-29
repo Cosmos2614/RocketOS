@@ -1,8 +1,9 @@
 Package: rocketos-release
-Version: 0.1.1
+Version: 0.1.2
 Section: admin
 Priority: optional
 Architecture: all
+Depends: apt, ca-certificates
 Maintainer: RocketOS Team <build@rocketos.local>
 Description: RocketOS APT repository trust anchor and sources list
  Instala la clave pública GPG del repositorio RocketOS

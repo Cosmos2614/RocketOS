@@ -14,6 +14,7 @@ dbus-user-session
 user-setup
 tzdata
 locales
+console-setup
 lightdm
 lightdm-gtk-greeter
 light-locker
@@ -42,6 +43,8 @@ calamares-settings-debian
 # --- Utilidades esenciales ---
 sudo
 ca-certificates
+debian-security-support
+zstd
 gnupg
 curl
 wget

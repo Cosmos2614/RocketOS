@@ -10,6 +10,8 @@ cloud_docker info --format '{{.ServerVersion}}'
 cloud_docker build -f "$ROOT/packaging/Dockerfile.iso-builder" -t rocketos-iso-builder:bookworm "$ROOT/packaging"
 mkdir -p "$ROOT/out/iso"
 cloud_docker run --rm -e ROCKETOS_VERSION -e DEBIAN_SUITE \
+    -e DEBIAN_MIRROR -e DEBIAN_SECURITY_MIRROR -e ROCKETOS_APT_URL \
+    -e ROCKETOS_GITHUB_ACCOUNT -e ROCKETOS_APT_REPO \
     -e JOBS="${JOBS:-4}" -e ROCKETOS_INCLUDE_EXTRAS="${ROCKETOS_INCLUDE_EXTRAS:-0}" \
     -v "$ROOT:/src:ro" -v "$ROOT/out/iso:/output" rocketos-iso-builder:bookworm bash -euo pipefail -c '
 tar -C /src --exclude=.git --exclude=out --exclude=work -cf - . | tar -C /build -xf -

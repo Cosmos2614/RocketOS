@@ -5,14 +5,9 @@
 # deja el sistema "enganchado" al repo; el usuario ejecuta
 # `sudo apt update && sudo apt full-upgrade` cuando quiera.
 #
-# Variables requeridas:
-#   ROCKETOS_GITHUB_ACCOUNT   cuenta/organización de GitHub (obligatorio, se
-#                             rechaza "CHANGE_ME" o vacío).
-#   ROCKETOS_KEYRING_PATH     ruta al keyring público exportado por
-#                             sign-repo.sh (por defecto out/repo/rocketos-archive-keyring.gpg).
-#   ROCKETOS_APT_REPO         repo dedicado de GitHub Pages que sirve el APT
-#                             (por defecto "RocketOS-APT"; la URL resultante
-#                             es la RAÍZ de ese repo, no una subcarpeta).
+# Opciones: ROCKETOS_GITHUB_ACCOUNT (Cosmos2614), ROCKETOS_APT_REPO
+# (RocketOS-APT), ROCKETOS_APT_URL (URL HTTPS del índice) y
+# ROCKETOS_KEYRING_PATH (por defecto el llavero público incluido en packaging).
 #
 # Uso:
 #   ROCKETOS_GITHUB_ACCOUNT=miusuario ./scripts/build-rocketos-release-deb.sh
@@ -25,7 +20,6 @@ readonly VERSION="${ROCKETOS_VERSION}"
 readonly SUITE="${DEBIAN_SUITE:-bookworm}"
 readonly APT_REPO="${ROCKETOS_APT_REPO:-RocketOS-APT}"
 readonly KEYRING_PATH="${ROCKETOS_KEYRING_PATH:-$ROOT/packaging/rocketos-release/usr/share/keyrings/rocketos-archive-keyring.gpg}"
-readonly REPO_URL="${ROCKETOS_APT_URL:-https://raw.githubusercontent.com/Cosmos2614/RocketOS-APT/main}"
 readonly STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
@@ -34,6 +28,7 @@ if [[ "$ROCKETOS_GITHUB_ACCOUNT" == "CHANGE_ME" || -z "$ROCKETOS_GITHUB_ACCOUNT"
   echo "ROCKETOS_GITHUB_ACCOUNT no puede ser CHANGE_ME ni estar vacío." >&2
   exit 2
 fi
+readonly REPO_URL="${ROCKETOS_APT_URL:-https://raw.githubusercontent.com/$ROCKETOS_GITHUB_ACCOUNT/$APT_REPO/main}"
 
 [[ -f "$KEYRING_PATH" ]] || { echo "No existe $KEYRING_PATH — ejecute sign-repo.sh primero." >&2; exit 1; }
 

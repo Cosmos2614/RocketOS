@@ -1,9 +1,9 @@
 Package: rocketos-base
-Version: 0.1.1
+Version: 0.1.2
 Section: base
 Priority: required
 Architecture: all
-Depends: openssl
+Depends: openssl, debian-security-support
 Maintainer: RocketOS Team <build@rocketos.local>
 Description: RocketOS base identity, wsl.conf y fuente APT (deshabilitada)
  Instala la identidad de RocketOS, la configuración de WSL y una fuente APT
